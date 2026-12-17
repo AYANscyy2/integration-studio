@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info: {title: Warehouse, version: 1.0.0}
+servers: [{url: https://inventory.example.org/api}]
+security: []
+paths:
+  /stock:
+    get:
+      summary: List stock quantities
+      responses:
+        '200':
+          description: Stock items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    sku: {type: string}
+                    quantity: {type: integer}
+  /orders:
+    get:
+      summary: List orders
+      responses:
+        '200': {description: Order history}
+  /admin:
+    post:
+      summary: Write settings
+      responses:
+        '204': {description: Updated}
